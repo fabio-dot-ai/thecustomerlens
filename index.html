@@ -147,7 +147,8 @@
         }
         .blog-meta {
             display: flex;
-            gap: 1rem;
+            flex-wrap: wrap;
+            gap: 0.35rem 1rem;
             margin-bottom: 1.2rem;
             font-size: 0.75rem;
             color: #999;
@@ -155,6 +156,7 @@
             letter-spacing: 1px;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
+        .blog-meta > span { white-space: nowrap; }
         .blog-card h3 {
             font-size: 1.6rem;
             margin-bottom: 1rem;
@@ -306,6 +308,23 @@
         </div>
     </section>
     <main class="blog-grid" id="blogGrid">
+<a href="articles/the-one-number-you-cannot-escape.html" class="blog-card" data-title="The One Number You Cannot Escape" data-tags="ai agentic refund rate goodwill price customer experience automation">
+    <div class="blog-image">
+        <img src="images/the-one-number-you-cannot-escape.jpg" alt="Two file folders on a split brass plinth, divided by a dashed gold line. Cool ledger lines on the left, warm case streaks on the right.">
+    </div>
+    <div class="blog-content">
+        <div class="blog-meta">
+            <span>8 min read</span>
+            <span>&bull;</span>
+            <span>Agentic AI &mdash; Part 5</span>
+            <span>&bull;</span>
+            <span>Dec 2026</span>
+        </div>
+        <h3>The One Number You Cannot Escape</h3>
+        <p>Every hard refund already puts a price on an unhappy customer. You can write that price down and sign it, or keep paying whatever the afternoon shift decided.</p>
+        <span class="read-more">Read Article &rarr;</span>
+    </div>
+</a>
 <a href="articles/two-managers-who-disagree-on-purpose.html" class="blog-card" data-title="Two Managers Who Disagree on Purpose" data-tags="ai agentic refund disagreement money experience manager exception customer experience automation">
     <div class="blog-image">
         <img src="images/two-managers-who-disagree-on-purpose.jpg" alt="A brass case-file plate under a dashed gold line, two rubber stamps hovering above it from opposite sides, cool ledger lines on the left and warm case streaks on the right. Neither stamp has landed.">
