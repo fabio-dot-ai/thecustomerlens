@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Every hard refund already puts a price on an unhappy customer. Nobody chose it. Write it down as a range, with two owners and an expiry date.">
+    <title>The One Number You Cannot Escape - The Customer Lens</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root{
+            --paper:#fafafa; --ink:#2c2c2c; --soft:#6b6b6b; --mut:#999;
+            --line:#e0e0e0; --line2:#f0f0f0;
+            --gold:#C28A1E; --gold-soft:#F6EDD6; --gold-bright:#E8B23A;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--paper); color: var(--ink); line-height: 1.8; letter-spacing: 0.3px;
+        }
+        header {
+            border-bottom: 1px solid var(--line); padding: 2rem 0; position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.98);
+        }
+        nav { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.75rem; font-weight: 400; color: var(--ink); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; font-family: 'Georgia', serif; }
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+        .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; letter-spacing: 1px; text-transform: uppercase; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .nav-links a:hover { color: var(--ink); }
+        article { max-width: 800px; margin: 4rem auto; padding: 0 3rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-bottom: 1.5rem; font-size: 0.75rem; color: var(--mut); text-transform: uppercase; letter-spacing: 1px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .article-meta > span { white-space: nowrap; display: inline-flex; align-items: baseline; gap: 1rem; }
+        h1 { font-size: 3rem; font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem; color: var(--ink); }
+        .subtitle { font-size: 1.35rem; font-style: italic; color: var(--soft); line-height: 1.5; }
+        .article-image { width: 100%; height: auto; margin-bottom: 3rem; display: block; }
+        .article-content { font-size: 1.1rem; line-height: 1.9; color: var(--ink); }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content h2 { font-size: 1.8rem; font-weight: 400; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--ink); }
+        .article-content strong { font-weight: 600; }
+        .article-content em { font-style: italic; color: var(--soft); }
+        .pull { font-size: 1.9rem; line-height: 1.35; font-weight: 400; color: var(--ink); border-left: 3px solid var(--gold); padding-left: 1.5rem; margin: 3rem 0; }
+        .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.7rem; color: var(--gold); }
+        figure { margin: 3rem 0; }
+        figcaption { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.78rem; color: var(--mut); margin-top: 0.9rem; text-align: center; letter-spacing: 0.3px; }
+        .law { border:1px solid var(--line); border-top:3px solid var(--gold); background:#fff; padding:1.6rem 1.8rem; margin:2.5rem 0; }
+        .law .b { font-size:1.25rem; line-height:1.5; margin-top:0.5rem; }
+        .scn { background:#fff; border:1px solid var(--line); padding:0.4rem 1.6rem; margin:2.5rem 0; }
+        .scn .step { display:flex; gap:1.2rem; padding:1.1rem 0; border-bottom:1px solid var(--line2); }
+        .scn .step:last-child { border-bottom:0; }
+        .scn .k { min-width:110px; font-family:-apple-system,sans-serif; font-size:0.7rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--gold); padding-top:4px; }
+        .scn .v { font-size:1rem; line-height:1.6; }
+        .back-link { display:inline-block; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+        .back-link:hover { text-decoration:underline; }
+        footer { background:var(--ink); color:#fff; padding:4rem 3rem 3rem; margin-top:6rem; }
+        .footer-content { max-width:1400px; margin:0 auto; }
+        .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:3rem; margin-bottom:3rem; }
+        .footer-section h4 { font-size:0.85rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1.5rem; font-weight:400; }
+        .footer-links { display:flex; flex-direction:column; gap:0.8rem; }
+        .footer-links a { color:#b0b0b0; text-decoration:none; transition:color .3s; font-size:0.9rem; }
+        .footer-links a:hover { color:#fff; }
+        .footer-bottom { border-top:1px solid #444; padding-top:2rem; text-align:center; color:#888; font-size:0.85rem; }
+        @media (max-width:768px){
+            nav { padding:0 1.5rem; flex-direction:column; gap:1rem; }
+            .logo { font-size:1.2rem; letter-spacing:1px; }
+            .nav-links { gap:1rem; font-size:0.85rem; flex-wrap:wrap; justify-content:center; }
+            article { margin:2rem auto; padding:0 1.5rem; }
+            h1 { font-size:2rem; }
+            .subtitle { font-size:1.1rem; }
+            .article-content { font-size:1rem; }
+            .article-content h2 { font-size:1.5rem; }
+            .pull { font-size:1.4rem; }
+            .scn .step { flex-direction:column; gap:0.3rem; }
+            .footer-grid { grid-template-columns:1fr; gap:2rem; }
+            footer { padding:3rem 1.5rem 2rem; }
+        }
+        .kpi { display:grid; grid-template-columns:1.1fr 1.4fr 1.1fr; gap:0; margin-top:0.9rem; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:0.84rem; line-height:1.5; }
+        .kpi > div { padding:0.7rem 0.8rem 0.7rem 0; border-top:1px solid var(--line2); }
+        .kpi .kh { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--mut); border-top:0; padding-top:0; }
+        .kpi .kn { font-weight:700; color:var(--ink); }
+        .kpi .kn span { display:block; font-weight:400; color:var(--soft); font-size:0.78rem; }
+        .kpi .kd { color:var(--soft); }
+        .kpi .ka { color:var(--ink); }
+        @media (max-width:768px){ .kpi { grid-template-columns:1fr; } .kpi .kh { display:none; } .kpi .kd, .kpi .ka { border-top:0; padding-top:0; } }
+        .tsplit { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+        .tcol { background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold); padding:1.1rem 1.2rem; }
+        .tcol.mut { border-top-color:var(--mut); }
+        .tcol .th { font-family:-apple-system,sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem; }
+        .tcol.mut .th { color:var(--mut); }
+        .tcol .tp { font-family:-apple-system,sans-serif; font-size:0.78rem; color:var(--soft); margin-bottom:0.8rem; }
+        .tcol .tt { font-size:1rem; line-height:1.5; padding:0.45rem 0; border-top:1px solid var(--line2); }
+        .route { display:grid; grid-template-columns:0.9fr 1.5fr 1.5fr; gap:6px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+        .route > div { padding:0.9rem 1rem; font-size:0.84rem; line-height:1.5; }
+        .route .rh { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--mut); padding:0.3rem 1rem; align-self:end; }
+        .route .rl { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--mut); align-self:center; }
+        .route .cell { background:#fff; border:1px solid var(--line); color:var(--ink); }
+        .route .cell b { display:block; font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--soft); margin-bottom:0.3rem; }
+        .route .cell.hot { background:var(--gold-soft); border-color:var(--gold); }
+        .route .cell.hot b { color:var(--gold); }
+        .route .cell em { display:block; font-style:normal; color:var(--soft); font-size:0.78rem; margin-top:0.4rem; }
+        .screen { background:#fff; border:1px solid var(--line); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+        .screen .bar { background:var(--ink); color:#fff; font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; padding:0.6rem 1rem; }
+        .screen .why { padding:0.9rem 1rem; font-size:0.88rem; border-bottom:1px solid var(--line2); }
+        .screen .sides { display:grid; grid-template-columns:1fr 1fr; }
+        .screen .side { padding:0.9rem 1rem; font-size:0.82rem; line-height:1.55; color:var(--soft); }
+        .screen .side + .side { border-left:1px solid var(--line2); }
+        .screen .side .sn { font-size:0.68rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem; }
+        .screen .side .sv { color:var(--ink); font-weight:700; font-size:0.9rem; margin-bottom:0.4rem; }
+        .screen .act { border-top:1px solid var(--line2); padding:0.9rem 1rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; font-size:0.8rem; }
+        .screen .btn { border:1px solid var(--ink); padding:0.35rem 0.8rem; color:var(--ink); }
+        .screen .req { flex-basis:100%; color:var(--soft); font-size:0.78rem; margin-top:0.3rem; }
+        @media (max-width:768px){ .tsplit { grid-template-columns:1fr; } .route { grid-template-columns:1fr; } .route .rh, .route .rl { display:none; } .screen .sides { grid-template-columns:1fr; } .screen .side + .side { border-left:0; border-top:1px solid var(--line2); } }
+        .band-scroll { margin-top: 1.4rem; }
+        .band { position: relative; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .band-mark { position: relative; height: 2.35rem; }
+        .band-lab { position: absolute; left: 58.33%; top: 0; transform: translateX(-50%); font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); white-space: nowrap; line-height: 1; }
+        .band-arrow { position: absolute; left: 58.33%; bottom: 0.15rem; transform: translateX(-50%); color: var(--gold); font-size: 0.65rem; line-height: 1; }
+        .band-row { display: flex; }
+        .band-cell { flex: 1; background: #fff; border: 1px solid var(--line); padding: 0.9rem 0.8rem; font-size: 0.8rem; line-height: 1.45; color: var(--soft); }
+        .band-cell + .band-cell { border-left: 0; }
+        .band-cell b { display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); margin-bottom: 0.3rem; }
+        .band-cell.hot { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+        .band-cell.hot b { color: var(--gold); }
+        .band-scale { position: relative; height: 1.6rem; font-size: 0.68rem; color: var(--mut); margin-top: 0.4rem; letter-spacing: 0.5px; }
+        .band-scale span:nth-child(1) { position: absolute; left: 0; }
+        .band-scale span:nth-child(2) { position: absolute; left: 33.33%; transform: translateX(-50%); }
+        .band-scale span:nth-child(3) { position: absolute; left: 66.67%; transform: translateX(-50%); }
+        .band-scale span:nth-child(4) { position: absolute; right: 0; }
+        .band-unit { font-size: 0.68rem; color: var(--mut); text-align: center; letter-spacing: 0.5px; }
+        @media (max-width:768px){
+            .band-cell { padding: 0.7rem 0.4rem; font-size: 0.74rem; }
+            .band-cell b { font-size: 0.62rem; letter-spacing: 0.4px; }
+            .band-lab { letter-spacing: 0.4px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">The Customer Lens</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+                <li><a href="../about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <article>
+        <div class="article-header">
+            <div class="article-meta">
+                <span>8 min read</span><span><span>&bull;</span><span>Dec 2026</span></span><span><span>&bull;</span><span>Agentic AI &mdash; Part 5</span></span>
+            </div>
+            <h1>The One Number You Cannot Escape</h1>
+            <p class="subtitle">Every hard refund already puts a price on an unhappy customer. Nobody chose that price. Write it down as a range, with two names and an expiry date, or keep paying whatever the shift decided.</p>
+        </div>
+        <img src="../images/the-one-number-you-cannot-escape.jpg" alt="Two file folders on a split brass plinth, divided by a dashed gold line. Cool ledger lines on the left, warm case streaks on the right." class="article-image">
+        <div class="article-content">
+            <p>Picture a quarterly review. Finance and CX bring the same log. It lists every case where the two AI managers disagreed and a human picked a side. The head of operations asks one question.</p>
+            <p>&ldquo;What is one unhappy customer worth to us?&rdquo;</p>
+            <p>Nobody answers at once. Then two people answer, and the answers differ. The finance lead says a refund is a cost. The CX lead says a lost renewal costs more, and it costs it later. Neither answer is written down.</p>
+            <p>Look at two cases. (All numbers in this article are made up.)</p>
+            <div class="scn">
+                <div class="step"><div class="k">Tuesday morning</div><div class="v">Case C. A customer of eight years pays &euro;1,200 a year for a business plan. A data migration failed. She wants her &euro;420 add-on refunded. The exception owner says yes.</div></div>
+                <div class="step"><div class="k">Thursday afternoon</div><div class="v">A look-alike case. Same plan, same add-on, same failure on our side. The renewal is six weeks away. A different exception owner says no.</div></div>
+                <div class="step"><div class="k">In the log</div><div class="v">One row says &euro;420 was worth paying to protect &euro;1,200. The other row says it was not. Both rows are prices.</div></div>
+            </div>
+            <p>At the start of this series, I said every honest answer about AI agents ends in one number. This part is about that number.</p>
+            <p class="pull">You already run on an exchange rate between euros and goodwill. Nobody chose it.</p>
+            <p>Not naming the rate is not careful. It hands your pricing to whoever is on shift. The data will not give you the right number. So pick one yourself. <strong>Sign a rough one, with a range, two owners and an expiry date.</strong></p>
+
+            <h2>You already have the number</h2>
+            <p>Look at Tuesday again. The owner paid &euro;420 to protect a &euro;1,200 renewal. That is 35 cents of margin for every euro at risk.</p>
+            <p>That price hides a belief. The refund pays for itself if declining would lose the renewal in more than 35 of 100 cases. (This ignores the margin on the renewal and on later years. They change the number, not the logic.)</p>
+            <p>Now look at Thursday. The owner said no at the same price. So she believed the answer was fewer than 35 in 100. Same price. Opposite beliefs. One company.</p>
+            <p>The rate also sits in your thresholds. One owner sets when the AI money manager objects. Another sets when the AI experience manager objects. The balance between the two settings is your exchange rate. Move either one and you have repriced your customers.</p>
+            <p>In Part 3, someone lowered the refund ceiling from &euro;250 to &euro;80 after a fraud ring. That was a fraud decision. It also made loyal customers cheaper. Nobody signed off on that part.</p>
+
+            <h2>The data will not give you the number</h2>
+            <p>The obvious reply is to wait. Surely the log will show the right number in a few quarters. It will not, for three reasons.</p>
+            <p>First, there are few cases, and they are not alike. A renewal at risk, a first purchase and a repeat claimant all sit in the log under one label.</p>
+            <p>Second, you only see the result of the side you picked. Decline a customer, and you can watch for 90 days to see if she leaves. Refund a customer, and you never learn if she would have stayed anyway.</p>
+            <p>Third, the prices in the log come from people on different shifts. The log is a sample of opinions, not a measure of value.</p>
+            <p>Data only gets good after you pick a rate and apply it the same way every time. Waiting for the number first gets the order wrong.</p>
+
+            <h2>Every mechanism in this series hides the number</h2>
+            <p>Part 0 listed four ways to make agent decisions safer. Each one contains the number.</p>
+            <div class="scn">
+                <div class="step"><div class="k">One supervisor</div><div class="v">You choose the point where a case stops for review. That sets a price: the cost of reading more cases against the cost of a wrong answer.</div></div>
+                <div class="step"><div class="k">Two supervisors</div><div class="v">The balance between the finance threshold and the CX threshold is the rate itself.</div></div>
+                <div class="step"><div class="k">Goodwill budget</div><div class="v">A weekly budget caps the margin you will spend on goodwill. It also lets the calendar set the price.</div></div>
+                <div class="step"><div class="k">Error budget</div><div class="v">You accept some wrongly declined customers. That sets a price per lost customer, whether anyone says it aloud or not.</div></div>
+            </div>
+            <p>The budget needs a closer look. It feels like discipline, but it is not. Take a hypothetical week. On Monday, &euro;1,900 of budget is left. A &euro;420 refund looks affordable, so it is approved. By Friday, only &euro;300 is left. The same request is declined.</p>
+            <p>The customer did not become less valuable overnight. The calendar changed the price. The rate moves with the week.</p>
+            <p>&ldquo;It depends&rdquo; is a rate too. It is just a noisy one. The trade moves into people&rsquo;s heads. Customers feel that difference. Dashboards do not.</p>
+
+            <h2>Publish a rate you know is wrong</h2>
+            <p>Write the rate on one page, and call it a rate card. Finance and CX both sign it. It says how much margin you will pay to protect one euro of revenue. It gives a range, not a single point. Here is a card for Case C&rsquo;s segment. The entries are examples, not advice.</p>
+            <figure>
+                <div class="law">
+                    <div class="lbl">Rate card &middot; example entries, hypothetical</div>
+                    <div class="kpi">
+                        <div class="kh">Field</div><div class="kh">Entry</div><div class="kh">Why it is there</div>
+                        <div class="kn">Segment</div><div class="kd">Renewal at risk, business plans</div><div class="ka">One rate per type of case. More on this below.</div>
+                        <div class="kn">Rate band</div><div class="kd">20 to 40 cents of margin per &euro;1 of revenue at risk</div><div class="ka">A range, not a fact. Below it, refund. Above it, decline. Inside it, a human decides.</div>
+                        <div class="kn">Owners</div><div class="kd">Finance owner and CX owner, both named</div><div class="ka">Two signatures. Neither can change the band alone.</div>
+                        <div class="kn">Valid until</div><div class="kd">31 March 2027</div><div class="ka">After this date, a human decides every disagreement in this segment, until the card is signed again.</div>
+                        <div class="kn">Evidence read at expiry</div><div class="kd">90-day outcomes by side: renewal, churn, chargeback</div><div class="ka">Only this evidence may change the band.</div>
+                        <div class="kn">Changes only when</div><div class="kd">The effect on the rate is shown first</div><div class="ka">No threshold change goes live without it.</div>
+                    </div>
+                </div>
+                <figcaption>The card ends on a date. That forces both owners to look at it again.</figcaption>
+            </figure>
+            <p>Why publish a number you know is wrong? Because a written number can be checked and changed. An unwritten one cannot.</p>
+            <p>Part 4 sent every disagreement to a human. A rate card lets you automate the easy ends. Two more made-up cases show how.</p>
+            <p>A &euro;60 credit against a &euro;1,200 renewal costs 5 cents per euro at risk. That is below the band. Refund it automatically.</p>
+            <p>A &euro;900 refund against a &euro;1,000 renewal costs 90 cents. That is above the band. Decline it automatically.</p>
+            <p>The cases in between are close calls. A careful person could go either way. Those keep a human.</p>
+            <figure>
+                <div class="law">
+                    <div class="lbl">Where a disagreement lands</div>
+                    <div class="band-scroll">
+                        <div class="band">
+                            <div class="band-mark"><span class="band-lab">Case C &middot; 35</span><span class="band-arrow">&#9660;</span></div>
+                            <div class="band-row">
+                                <div class="band-cell"><b>Refund</b>Automatic. Paid from the CX goodwill budget.</div>
+                                <div class="band-cell hot"><b>A human decides</b>Against a signed price. The decision and the key fact are logged.</div>
+                                <div class="band-cell"><b>Decline</b>Automatic. The reply tells the customer how to reach a human.</div>
+                            </div>
+                            <div class="band-scale"><span>0</span><span>20</span><span>40</span><span>60</span></div>
+                            <div class="band-unit">cents of margin given up per &euro;1 of revenue at risk</div>
+                        </div>
+                    </div>
+                </div>
+                <figcaption>Case C sits at 35, inside the band. So a human still decides. Now she decides against a number two owners have signed.</figcaption>
+            </figure>
+            <p>Back to Tuesday and Thursday. Case C costs 35 cents per euro. That is inside the band. So both owners now look at the same signed range. Both write down the fact that tipped their decision. If the two cases really are alike, the log will now show it.</p>
+            <p>How wide should the band be? A narrow band sends fewer cases to humans, but it claims more precision than you have. Start wide. Narrow it only when the outcomes earn it.</p>
+
+            <h2>Segment before you average</h2>
+            <p>One rate for all customers is false precision. Case C is a renewal at risk. The revenue at stake is clear and has a date.</p>
+            <p>Compare Case A from Part 2, a customer who forgot to cancel a trial. There is no history to protect. The revenue at risk is a guess.</p>
+            <p>Some segments should get no rate at all. Account takeover is one. An attacker asks for a refund on an old, valuable account. This is not a trade between money and goodwill. It is a fraud risk, and a human should always see it. Do not let a rate card approve a case that a human should see.</p>
+            <p>Each segment has fewer cases, so its band is wider and slower to learn from. Start with two or three segments.</p>
+
+            <h2>The rate moves on purpose, or not at all</h2>
+            <p>Part 4 introduced a KPI called implied price. It is the margin you give up for each renewal you protect. The card says what you meant to pay. The KPI says what you actually paid. If the KPI leaves the band, both owners get an alarm.</p>
+            <p>Apply the same rule to thresholds. Before any change goes live, the screen shows how it shifts the rate. The owner who lowers the ceiling after a fraud ring sees that loyal customers get cheaper. The CX owner sees it too. She must agree or argue. The rate still moves. But it moves because two people decided it should.</p>
+
+            <h2>Judge the rate by what it predicted</h2>
+            <p>The edges of the band are bets. At the upper edge, you decline. You believe that fewer than 40 in 100 of those customers will leave.</p>
+            <p>The declined customers will show if you were right. Watch them for 90 days and compare them with your normal churn rate. The refunded side tells you little, because you never learn who would have stayed anyway.</p>
+            <p>Read the outcomes on the expiry date. Do not read them after the last painful loss.</p>
+
+            <h2>What this costs you</h2>
+            <p>First, two leaders must sign a number they know is wrong. They must put their names on it. That is the point. It is also why most companies skip it.</p>
+            <p>Second, each side gives something up. CX accepts that the relationship has a price in euros. Finance accepts that the price is a range, not a fact.</p>
+            <p>Third, people will treat the middle of the band as the truth. You will have to keep explaining why it is a band.</p>
+            <p>Fourth, the evidence is slow. Ninety-day outcomes take ninety days. You will run on a rough rate for a while.</p>
+
+            <h2>Where the humans belong</h2>
+            <p>Back to the sentence from Part 0: &ldquo;Common sense will be applied.&rdquo; By whom? In five parts, the answer was never the agent.</p>
+            <p>Common sense is applied by an exchange rate. Your only choice is whether someone wrote it down and signed it.</p>
+            <p>So ask this at your next review. How much margin will we spend to protect one euro of revenue? For which type of case? Until which date? Signed by whom? An answer like that can be checked. A shrug cannot.</p>
+            <p>Case C will come back next quarter. Make sure Tuesday and Thursday give the same answer. And make sure the reason is written down.</p>
+        </div>
+        <a href="../index.html#articles" class="back-link">Back to all articles</a>
+    </article>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>The Customer Lens</h4>
+                    <p style="color:#b0b0b0; line-height:1.7;">Where CX strategy, operational excellence, and AI converge to create experiences that scale and endure.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigate</h4>
+                    <div class="footer-links">
+                        <a href="../index.html">Home</a>
+                        <a href="../index.html#articles">Articles</a>
+                        <a href="../about.html">About</a>
+                        <a href="https://www.linkedin.com/in/fabiogarzotto/" target="_blank" rel="noopener">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="../impressum.html">Impressum</a>
+                        <a href="../privacy.html">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="footer-links">
+                        <a href="https://www.linkedin.com/in/fabiogarzotto/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://medium.com/@fabio.garzotto" target="_blank" rel="noopener">Medium</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Customer Lens. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script data-goatcounter="https://thecustomerlens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
