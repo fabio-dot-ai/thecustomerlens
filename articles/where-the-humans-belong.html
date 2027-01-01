@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="All six parts of The Customer Lens Agentic AI series in one page: accountability, stakes triggers, human review, dual AI managers, and the rate card.">
+    <title>Where the Humans Belong: The Agentic AI Series in One Page - The Customer Lens</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root{
+            --paper:#fafafa; --ink:#2c2c2c; --soft:#6b6b6b; --mut:#999;
+            --line:#e0e0e0; --line2:#f0f0f0;
+            --gold:#C28A1E; --gold-soft:#F6EDD6; --gold-bright:#E8B23A;
+        }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--paper); color: var(--ink); line-height: 1.8; letter-spacing: 0.3px;
+        }
+        header {
+            border-bottom: 1px solid var(--line); padding: 2rem 0; position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.98);
+        }
+        nav { max-width: 1400px; margin: 0 auto; padding: 0 3rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.75rem; font-weight: 400; color: var(--ink); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; font-family: 'Georgia', serif; }
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+        .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; letter-spacing: 1px; text-transform: uppercase; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .nav-links a:hover { color: var(--ink); }
+        article { max-width: 800px; margin: 4rem auto; padding: 0 3rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-bottom: 1.5rem; font-size: 0.75rem; color: var(--mut); text-transform: uppercase; letter-spacing: 1px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .article-meta > span { white-space: nowrap; display: inline-flex; align-items: baseline; gap: 1rem; }
+        h1 { font-size: 3rem; font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem; color: var(--ink); }
+        .subtitle { font-size: 1.35rem; font-style: italic; color: var(--soft); line-height: 1.5; }
+        .article-image { width: 100%; height: auto; margin-bottom: 3rem; display: block; }
+        .article-content { font-size: 1.1rem; line-height: 1.9; color: var(--ink); }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content h2 { font-size: 1.8rem; font-weight: 400; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--ink); }
+        .article-content strong { font-weight: 600; }
+        .article-content em { font-style: italic; color: var(--soft); }
+        .article-content ul, .article-content ol { margin: 0 0 1.5rem 1.5rem; }
+        .article-content li { margin-bottom: 0.7rem; }
+        .article-content a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+        .article-content a:hover { color: var(--gold); }
+        .pull { font-size: 1.65rem; line-height: 1.4; font-weight: 400; color: var(--ink); border-left: 3px solid var(--gold); padding-left: 1.5rem; margin: 3rem 0; }
+        .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.7rem; color: var(--gold); }
+        figure { margin: 3rem 0; }
+        figcaption { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.78rem; color: var(--mut); margin-top: 0.9rem; text-align: center; letter-spacing: 0.3px; }
+        .law { border:1px solid var(--line); border-top:3px solid var(--gold); background:#fff; padding:1.6rem 1.8rem; margin:2.5rem 0; }
+        .law .b { font-size:1.2rem; line-height:1.55; margin-top:0.5rem; }
+        .scn { background:#fff; border:1px solid var(--line); padding:0.4rem 1.6rem; margin:2.5rem 0; }
+        .scn .step { display:flex; gap:1.2rem; padding:1.1rem 0; border-bottom:1px solid var(--line2); }
+        .scn .step:last-child { border-bottom:0; }
+        .scn .k { min-width:110px; font-family:-apple-system,sans-serif; font-size:0.7rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--gold); padding-top:4px; }
+        .scn .v { font-size:1rem; line-height:1.6; }
+        .kpi { display:grid; grid-template-columns:0.8fr 1.2fr 1.8fr; gap:0; margin-top:0.9rem; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:0.84rem; line-height:1.5; }
+        .kpi > div { padding:0.7rem 0.8rem 0.7rem 0; border-top:1px solid var(--line2); }
+        .kpi .kh { font-size:0.66rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--mut); border-top:0; padding-top:0; }
+        .kpi .kn { font-weight:700; color:var(--ink); }
+        .kpi .kd { color:var(--ink); }
+        .kpi .ka { color:var(--soft); }
+        .back-link { display:inline-block; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+        .back-link:hover { text-decoration:underline; }
+        footer { background:var(--ink); color:#fff; padding:4rem 3rem 3rem; margin-top:6rem; }
+        .footer-content { max-width:1400px; margin:0 auto; }
+        .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:3rem; margin-bottom:3rem; }
+        .footer-section h4 { font-size:0.85rem; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1.5rem; font-weight:400; }
+        .footer-links { display:flex; flex-direction:column; gap:0.8rem; }
+        .footer-links a { color:#b0b0b0; text-decoration:none; transition:color .3s; font-size:0.9rem; }
+        .footer-links a:hover { color:#fff; }
+        .footer-bottom { border-top:1px solid #444; padding-top:2rem; text-align:center; color:#888; font-size:0.85rem; }
+        @media (max-width:768px){
+            nav { padding:0 1.5rem; flex-direction:column; gap:1rem; }
+            .logo { font-size:1.2rem; letter-spacing:1px; }
+            .nav-links { gap:1rem; font-size:0.85rem; flex-wrap:wrap; justify-content:center; }
+            article { margin:2rem auto; padding:0 1.5rem; }
+            h1 { font-size:2rem; }
+            .subtitle { font-size:1.1rem; }
+            .article-content { font-size:1rem; }
+            .article-content h2 { font-size:1.5rem; }
+            .pull { font-size:1.35rem; }
+            .scn .step { flex-direction:column; gap:0.3rem; }
+            .kpi { grid-template-columns:1fr; }
+            .kpi .kh { display:none; }
+            .kpi .kd, .kpi .ka { border-top:0; padding-top:0; }
+            .footer-grid { grid-template-columns:1fr; gap:2rem; }
+            footer { padding:3rem 1.5rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">The Customer Lens</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+                <li><a href="../about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <article>
+        <div class="article-header">
+            <div class="article-meta">
+                <span>12 min read</span><span><span>&bull;</span><span>Jan 2027</span></span><span><span>&bull;</span><span>Agentic AI &mdash; Series Summary</span></span>
+            </div>
+            <h1>Where the Humans Belong: The Agentic AI Series in One Page</h1>
+            <p class="subtitle">Six parts, one argument: AI agents do not remove human judgment from customer service. They force you to move it to the right places, and to write down the one price most teams hide.</p>
+        </div>
+        <img src="../images/where-the-humans-belong.jpg" alt="Six glass panels in a row with a single beam of light passing through all of them and landing on one bright point" class="article-image">
+        <div class="article-content">
+            <p>Every AI agent project in customer service starts with the same nervous meeting. Someone wants an agent to handle refunds, cancellations, or billing disputes on its own. Someone else asks what happens when a case is strange. Then comes the sentence that ends the meeting:</p>
+            <p>&ldquo;Don&rsquo;t worry. Common sense will be applied.&rdquo;</p>
+            <p>Six articles ago, this series started by pointing at the flaw in that sentence. It has no subject. The agent has no common sense. The person who spoke has left the room. And the human who used to make the call is the one being removed.</p>
+            <p>Over six parts, the series tested every common way teams try to make AI agents safe: confidence checks, AI supervisors, wider review queues, dual supervisors, and goodwill budgets. Every move led back to the same rule.</p>
+
+            <div class="law">
+                <div class="lbl">The through-line of the series</div>
+                <div class="b"><strong>Conservation of Judgment.</strong> In any consequential decision, human judgment never disappears. Automation only moves it: out of routine work, onto the hard cases and the rules above them.</div>
+            </div>
+
+            <p>This page brings Parts 0 to 5 together in one place: what each part argues, how the six pieces fit into one operating design, and what to check before your next agent goes live. <em>(All numbers and cases below are hypothetical examples from the series.)</em></p>
+
+            <h2>The six parts at a glance</h2>
+            <figure>
+                <div class="law" style="margin:0;">
+                    <div class="lbl">Agentic AI series &middot; Parts 0&ndash;5</div>
+                    <div class="kpi">
+                        <div class="kh">Part</div><div class="kh">Article</div><div class="kh">Core thesis</div>
+                        <div class="kn">Part 0</div><div class="kd"><a href="agentic-ai-common-sense.html">Common Sense Will Be Applied</a></div><div class="ka">The real question is accountability, not capability. Someone with a name must own the 1% the agent gets wrong.</div>
+                        <div class="kn">Part 1</div><div class="kd"><a href="human-was-the-integration-layer.html">The Human Was the Integration Layer</a></div><div class="ka">Agents compute: they move data across messy tools and apply written rules. Only breaking the rule is a real decision, and that stays human.</div>
+                        <div class="kn">Part 2</div><div class="kd"><a href="stop-if-unclear.html">Stop If Unclear</a></div><div class="ka">Confidence gates track text, not cost. Route cases by five deterministic stakes triggers from your own data, not by how sure the model feels.</div>
+                        <div class="kn">Part 3</div><div class="kd"><a href="the-human-who-stopped-reading.html">The Human Who Stopped Reading</a></div><div class="ka">Wide review queues turn humans into rubber stamps. Send humans fewer cases so they keep reading, and measure reading instead of handle time.</div>
+                        <div class="kn">Part 4</div><div class="kd"><a href="two-managers-who-disagree-on-purpose.html">Two Managers Who Disagree on Purpose</a></div><div class="ka">Split money and relationship into two independent AI managers with separate data and owners. Send a case to a human only when they disagree.</div>
+                        <div class="kn">Part 5</div><div class="kd"><a href="the-one-number-you-cannot-escape.html">The One Number You Cannot Escape</a></div><div class="ka">Every hard refund already prices an unhappy customer. Write that price down as a signed rate band with two owners and an expiry date.</div>
+                    </div>
+                </div>
+                <figcaption>Six moves in one argument, from the empty chair to the signed rate card.</figcaption>
+            </figure>
+
+            <h2>Part 0: Accountability beats capability</h2>
+            <p>Most teams start with the wrong question: &ldquo;Can the AI agent decide correctly?&rdquo; The answer is usually yes, most of the time. That is the trap.</p>
+            <p>At 50,000 cases a week, an agent that is right 99% of the time is still confidently wrong about 500 times every week. Each error hits a real customer, while the dashboard stays green.</p>
+            <p>Take two requests that look identical to an agent. <strong>Case A</strong> is a first-time customer whose free trial auto-converted to a &euro;180 annual plan; she emails two hours later to cancel. <strong>Case B</strong> is a sixth &ldquo;forgotten&rdquo; trial this year across three accounts, written in the same polite words. Policy says non-refundable for both. A human refunds Case A to keep goodwill and declines Case B because it is abuse.</p>
+            <p>You can buy capability from a model vendor. You cannot buy accountability. Accountability has to sit on a named human by design, or it sits on your brand by default.</p>
+
+            <h2>Part 1: Separate computing from deciding</h2>
+            <p>Watch an ordinary service operator for an hour. She copies a number from a hand-kept spreadsheet, checks a booking screen, pastes it into billing, and sends a two-line reply. Four hundred times a day.</p>
+            <p>Most of that work is not judgment. It is plumbing between systems that do not talk to each other, followed by a rule lookup: input A plus input B, the policy says C, so C.</p>
+            <p>That is where an AI agent belongs. It absorbs the messy seams and applies the written rule. A real decision is only the <strong>override</strong>: seeing that the rule says C, and doing something else because C is wrong for this customer.</p>
+            <p>Once you draw a line between computing and deciding, two humans appear above it:</p>
+            <ul>
+                <li><strong>The exception owner</strong> sits right at the line. She handles the dozen heavy cases where breaking the rule might be right.</li>
+                <li><strong>The parameter owner</strong> sits above her. She does not work cases. She owns the rules, the thresholds, and where the line is drawn.</li>
+            </ul>
+            <p>Four wires connect the system: <strong>ingest</strong> (reading messy inputs), <strong>write-back</strong> (acting in legacy tools), <strong>escalate</strong> (handing hard cases up), and <strong>audit</strong> (sampling resolved cases so the parameter owner can move the line). The model is the cheap part. Those four wires are the real build.</p>
+
+            <h2>Part 2: Ask the case, not the model</h2>
+            <p>If the agent acts below the line and hands up everything above it, what puts each case on the right side?</p>
+            <p>Most teams answer: &ldquo;The agent will escalate when it is unsure.&rdquo; That fails in the expensive direction. An AI model&rsquo;s confidence tracks how familiar the text looks, not what a mistake costs.</p>
+            <p>So a confidence gate stops on a messy, angry email about a &euro;9 shipping fee and waves through Case B, the polite &euro;180 fraud request, with high confidence. Adding a second AI supervisor does not fix this. If both models read the same message and miss the same history, they fail on the same cases. Worse, a &ldquo;verified&rdquo; label makes humans downstream look less closely.</p>
+            <p>The fix is to stop asking the model how sure it feels and ask what the case is. Use five <strong>stakes triggers</strong> computed from system data the AI did not generate:</p>
+            <div class="scn">
+                <div class="step"><div class="k">Reversibility</div><div class="v">Can a human undo this tomorrow with one click?</div></div>
+                <div class="step"><div class="k">Magnitude</div><div class="v">Is the amount unusually large compared to normal orders or a fixed ceiling?</div></div>
+                <div class="step"><div class="k">Pattern</div><div class="v">Has this customer, device, or card done this before?</div></div>
+                <div class="step"><div class="k">Novelty</div><div class="v">Is the reason code, product, or policy new or uncovered?</div></div>
+                <div class="step"><div class="k">Value at risk</div><div class="v">What does a wrong answer cost beyond this one transaction (lifetime value, upcoming renewal, recent low NPS, open complaint)?</div></div>
+            </div>
+            <p>Run Case B through a stakes gate and the Pattern check fires immediately: six trial refunds in eleven months, three accounts on one device. No AI confidence score is needed.</p>
+            <p>Triggers only catch trouble you already know. That is why you also keep the <strong>random audit sample</strong> from Part 1: a human reads a random slice of auto-resolved cases every week to find tomorrow&rsquo;s triggers.</p>
+
+            <h2>Part 3: Send humans fewer cases, not more</h2>
+            <p>Good triggers still break if you overload the human at the end of the queue.</p>
+            <p>Suppose an exception owner reviews 40 cases a day, spends four minutes on each, and changes the AI&rsquo;s answer on about one in fifteen. Then a fraud ring slips under a &euro;250 limit. Someone lowers the threshold to &euro;80 to be safe. Her queue jumps to 150 cases a day.</p>
+            <p>Three weeks later, she clicks approve in twenty seconds and has not changed an answer in nine days. Her handle time looks great on the dashboard. In reality, she has moved through three stages: <strong>in the loop</strong> (decides independently), <strong>on the loop</strong> (scans for reasons to disagree), and finally <strong>a signature</strong> (clicks approve without reading).</p>
+            <p>A signature is worse than no human at all, because the audit log says &ldquo;reviewed&rdquo; and everyone stops looking.</p>
+            <p>Human-factors research on baggage screening, radiology, and medical alerts shows why: when real problems are rare in a queue, even experts stop seeing them, and reminders to &ldquo;read carefully&rdquo; do not fix it.</p>
+            <p>The fix runs against instinct: <strong>narrow the queue</strong>. Protect its <strong>yield</strong> &mdash; the share of flagged cases where the human actually changes the AI&rsquo;s answer. A wide queue of 150 cases with 6 real problems (4% yield) looks safer on paper, but people stop reading it. A narrow queue of 30 cases with 5 of those 6 problems (17% yield) gives up one case on purpose so the human catches the other five. Start with a yield floor &mdash; for example, 10% &mdash; and narrow the queue whenever the change rate drops below it.</p>
+            <p>Pair the narrow queue with four screen and KPI changes:</p>
+            <ul>
+                <li><strong>Show the trigger first</strong> and hide the AI&rsquo;s proposal until the human records her own answer.</li>
+                <li><strong>Remove the pre-filled approve button</strong> and make the human pick the decision and the key reason.</li>
+                <li><strong>Add seeded cases</strong> (known past fraud or edge cases) every week to measure whether reading actually happens.</li>
+                <li><strong>Drop handle time as a target.</strong> Track change rate (by trigger and direction), seeded-case catch rate, time-to-decision spread, and cases per human per day.</li>
+            </ul>
+
+            <h2>Part 4: Route on disagreement</h2>
+            <p>Even in a small queue that people read, one problem stays hidden inside the cases. The five triggers protect different things.</p>
+            <p>Look at <strong>Case C</strong>: an eight-year customer on a &euro;1,200 annual business plan asks for a &euro;420 refund on a migration add-on after a failed migration. <strong>Magnitude</strong> and <strong>Pattern</strong> fire on the money side. <strong>Value at risk</strong> fires on the relationship side (top 3% lifetime value, renewal in 40 days, recent NPS of 4).</p>
+            <p>Declining protects &euro;420. Refunding protects a &euro;1,200 renewal. Today, the morning shift refunds and the afternoon shift declines. Nobody records which side won, or at what price.</p>
+            <p>The fix is to split the five triggers into three groups:</p>
+            <ul>
+                <li><strong>Hard stops (Reversibility, Novelty):</strong> Always go straight to a human.</li>
+                <li><strong>Money triggers (Magnitude, Pattern):</strong> Go to an <strong>AI money manager</strong>, owned by finance.</li>
+                <li><strong>Relationship triggers (Value at risk):</strong> Go to an <strong>AI experience manager</strong>, owned by CX.</li>
+            </ul>
+            <p>These two AI managers do not share the Part 2 supervisor blind spot, as long as you keep them strictly independent. They read <strong>different tables</strong> (no shared fields), want <strong>opposite outcomes</strong>, and <strong>neither reads the customer&rsquo;s message</strong>.</p>
+            <p>Now route on their disagreement:</p>
+            <ul>
+                <li><strong>Neither objects:</strong> The AI agent applies the SOP.</li>
+                <li><strong>Only the experience manager objects:</strong> The AI agent refunds from the CX goodwill budget.</li>
+                <li><strong>Only the money manager objects:</strong> The AI agent declines and gives the customer a clear path to a human (this handles Case B without waking an exception owner).</li>
+                <li><strong>Both object:</strong> They disagree. Send the case to the human exception owner with both euro prices side by side, no default button, and a required note on which fact tipped the call.</li>
+            </ul>
+            <p>A case needs a human when two legitimate goals pull opposite ways. When only one goal has a stake, the answer is a lookup. Keep the random audit sample aimed at the cases where both managers <strong>agreed</strong>, especially auto-declines, because a refused customer who quietly churns never shows up in a complaint queue.</p>
+
+            <h2>Part 5: Write down the exchange rate</h2>
+            <p>Every time an exception owner handles Case C, she sets a price.</p>
+            <p>On Tuesday morning, one owner refunds &euro;420 to protect a &euro;1,200 renewal. That is <strong>35 cents of margin per euro of revenue at risk</strong>. On Thursday afternoon, a different owner declines a look-alike case at the exact same price. Same company, opposite bets.</p>
+            <p>You cannot wait for the log to reveal the &ldquo;true&rdquo; number. Disagreement cases are too few and too mixed, you only see outcomes on the side you picked (you never learn if a refunded customer would have stayed anyway), and the log mixes different shifts&rsquo; opinions.</p>
+            <p>Nor can you escape the number with a weekly goodwill budget. A budget approves &euro;420 on Monday when money is left and declines the exact same customer on Friday when the pot is empty. The calendar is setting your price.</p>
+            <p>The honest move is to publish a one-page <strong>rate card</strong> for each case segment &mdash; even though you know the first version is rough. A written number can be checked and improved. An unwritten one cannot.</p>
+
+            <figure>
+                <div class="law" style="margin:0;">
+                    <div class="lbl">Rate card &middot; example entries, hypothetical</div>
+                    <div class="kpi">
+                        <div class="kh">Field</div><div class="kh">Entry</div><div class="kh">Why it matters</div>
+                        <div class="kn">Segment</div><div class="kd">Renewal at risk, business plans</div><div class="ka">Never average different customer types into one rate.</div>
+                        <div class="kn">Rate band</div><div class="kd">20 to 40 cents of margin per &euro;1 of revenue at risk</div><div class="ka">A range, not false precision.</div>
+                        <div class="kn">Owners</div><div class="kd">Named finance owner + named CX owner</div><div class="ka">Two signatures. Neither can move it alone.</div>
+                        <div class="kn">Valid until</div><div class="kd">Fixed expiry date (e.g. end of quarter)</div><div class="ka">Forces both owners to review it; if expired, all disagreements go to humans.</div>
+                        <div class="kn">Evidence at expiry</div><div class="kd">90-day outcomes by side (renewal, churn, chargeback)</div><div class="ka">Judge the edges by what they predicted, not by the latest loud incident.</div>
+                        <div class="kn">Change rule</div><div class="kd">Show the rate impact before any threshold moves</div><div class="ka">Stops a fraud panic from silently repricing loyal customers.</div>
+                    </div>
+                </div>
+                <figcaption>A rate card turns hidden shift-by-shift pricing into an explicit, auditable agreement.</figcaption>
+            </figure>
+
+            <p>The rate band also automates the lopsided disagreements:</p>
+            <ul>
+                <li><strong>Below the band:</strong> A &euro;60 credit against a &euro;1,200 renewal (5 cents per euro) refunds automatically.</li>
+                <li><strong>Above the band:</strong> A &euro;900 refund against a &euro;1,000 renewal (90 cents per euro) declines automatically, with a route to a human.</li>
+                <li><strong>Inside the band:</strong> Case C at 35 cents stays with the human exception owner &mdash; now deciding against a range both leaders signed.</li>
+            </ul>
+            <p>Keep some segments off the rate card completely. Account takeover and suspected fraud are not a trade between margin and goodwill; they go straight to a human.</p>
+
+            <h2>How the whole system fits together</h2>
+            <p>Put all six parts on one page and the operating loop is simple:</p>
+            <ol>
+                <li><strong>The AI agent</strong> reads the messy message, pulls data across systems, and prepares the SOP lookup.</li>
+                <li><strong>Hard stops</strong> (Reversibility, Novelty) pull unsafe or unknown cases straight to a human.</li>
+                <li><strong>Two independent AI managers</strong> (Money vs. Experience) score the case on separate data.</li>
+                <li><strong>If they agree</strong> (or only one objects), the agent acts &mdash; and a <strong>random audit sample</strong> checks those outcomes later.</li>
+                <li><strong>If they disagree</strong>, the <strong>signed rate card</strong> handles the clear ends and sends only the close calls inside the band to the <strong>human exception owner</strong>.</li>
+                <li><strong>The exception owner</strong> works a small, high-yield queue on a blind-decision screen (trigger first, no pre-filled approve, seeded cases, no handle-time target).</li>
+                <li><strong>The finance and CX owners</strong> meet on the rate card&rsquo;s expiry date, read 90-day renewal, churn, and chargeback outcomes, and move the band together on purpose.</li>
+            </ol>
+
+            <h2>Five checks before your next agent ships</h2>
+            <p>If you run CX or operations and have an AI agent in production &mdash; or in a slide deck &mdash; run these five checks next week:</p>
+            <ol>
+                <li><strong>Name the two humans above the line.</strong> Write down who owns exceptions and who owns parameters. If nobody has their name on the thresholds, the chair is empty.</li>
+                <li><strong>Replace confidence gates with stakes triggers.</strong> Ask whether your escalation rules still work if you switch the AI model off. If not, they are hopes, not triggers.</li>
+                <li><strong>Check your queue&rsquo;s change rate.</strong> If human reviewers change fewer than 10% of the AI&rsquo;s answers, you do not have a safety net &mdash; you have a signature. Narrow the queue and drop handle time as a target.</li>
+                <li><strong>Audit your data split.</strong> Check whether lifetime value already includes refund history or whether both sides read the customer&rsquo;s text. Untangle the data before you trust agreement.</li>
+                <li><strong>Sign one rough rate card.</strong> Pick your most common trade-off segment. Put finance and CX in one room, agree on a wide band, add an expiry date, and measure 90-day outcomes.</li>
+            </ol>
+
+            <h2>Where the humans belong</h2>
+            <p>Back to the meeting from Part 0: &ldquo;Common sense will be applied.&rdquo;</p>
+            <p>By whom? Never by the agent. Common sense is applied by humans in three exact places: at the edges where the rules break, on the audit sample that catches what the rules missed, and on the signed exchange rate that tells the whole system what an unhappy customer is worth.</p>
+            <div class="pull">You cannot remove human judgment from customer service. You can only choose whether it runs by accident on whoever is on shift &mdash; or by design, on one page, with two names at the bottom.</div>
+        </div>
+        <a href="../index.html#articles" class="back-link">Back to all articles</a>
+    </article>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>The Customer Lens</h4>
+                    <p style="color:#b0b0b0; line-height:1.7;">Where CX strategy, operational excellence, and AI converge to create experiences that scale and endure.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navigate</h4>
+                    <div class="footer-links">
+                        <a href="../index.html">Home</a>
+                        <a href="../index.html#articles">Articles</a>
+                        <a href="../about.html">About</a>
+                        <a href="https://www.linkedin.com/in/fabiogarzotto/" target="_blank" rel="noopener">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="../impressum.html">Impressum</a>
+                        <a href="../privacy.html">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="footer-links">
+                        <a href="https://www.linkedin.com/in/fabiogarzotto/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://medium.com/@fabio.garzotto" target="_blank" rel="noopener">Medium</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Customer Lens. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script data-goatcounter="https://thecustomerlens.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
